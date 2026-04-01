@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EveryCure-Style Drug Repurposing System</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:       #0e1a12;
+    --paper:     #f5f0e8;
+    --paper2:    #ede7d8;
+    --green:     #1a5c35;
+    --green-mid: #2d7a4f;
+    --green-lt:  #d4ead9;
+    --amber:     #b85c00;
+    --amber-lt:  #fdf0de;
+    --teal:      #0b5a62;
+    --teal-lt:   #d6eff1;
+    --rule:      rgba(14,26,18,0.15);
+    --mono: 'DM Mono', monospace;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'Lato', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--green);
+    color: #f5f0e8;
+    padding: 72px 40px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.04) 39px, rgba(255,255,255,0.04) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.04) 39px, rgba(255,255,255,0.04) 40px);
+    pointer-events: none;
+  }
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.6);
+    margin-bottom: 20px;
+  }
+  header h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1.1;
+    font-weight: 400;
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+  }
+  header h1 em {
+    font-style: italic;
+    color: #a8d8b0;
+  }
+  .header-desc {
+    font-size: 1.05rem;
+    font-weight: 300;
+    max-width: 580px;
+    color: rgba(245,240,232,0.82);
+    line-height: 1.75;
+  }
+  .stat-row {
+    display: flex;
+    gap: 40px;
+    margin-top: 44px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    color: #a8d8b0;
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.55);
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+  }
+
+  /* ── SECTION TITLES ── */
+  .section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 10px;
+    margin-top: 72px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+  p { margin-bottom: 16px; color: #2a3a2d; }
+
+  /* ── HOW IT WORKS ── */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 32px;
+  }
+  .step {
+    background: var(--paper);
+    padding: 28px 26px;
+    position: relative;
+  }
+  .step-num {
+    font-family: var(--serif);
+    font-size: 3rem;
+    color: var(--green-lt);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .step h3 {
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+  .step p {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #3a4a3d;
+    margin: 0;
+  }
+
+  /* ── ARROW CONNECTOR ── */
+  .flow-connector {
+    text-align: center;
+    padding: 20px 0 4px;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--green-mid);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── EXAMPLE OUTPUT ── */
+  .results-grid {
+    display: grid;
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .card {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: box-shadow 0.18s ease, transform 0.18s ease;
+  }
+  .card:hover {
+    box-shadow: 0 6px 24px rgba(14,26,18,0.09);
+    transform: translateY(-2px);
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper2);
+  }
+  .drug-name {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--ink);
+  }
+  .score-badge {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 2px;
+    letter-spacing: 0.08em;
+  }
+  .score-3 { background: var(--green); color: #f5f0e8; }
+  .score-2 { background: var(--teal-lt); color: var(--teal); border: 1px solid rgba(11,90,98,0.2); }
+  .score-1 { background: var(--amber-lt); color: var(--amber); border: 1px solid rgba(184,92,0,0.2); }
+
+  .card-body { padding: 16px 20px; }
+  .card-row {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    margin-bottom: 6px;
+    font-size: 0.92rem;
+  }
+  .card-row:last-child { margin-bottom: 0; }
+  .card-key {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7a8a7d;
+    flex-shrink: 0;
+    width: 120px;
+  }
+  .card-val { color: var(--ink); line-height: 1.5; }
+  .card-val strong { font-weight: 700; color: var(--green); }
+
+  .explanation-row {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+    font-size: 0.9rem;
+    color: #3a4a3d;
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .target-pill {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    background: var(--green-lt);
+    color: var(--green);
+    border-radius: 2px;
+    margin: 2px 3px 2px 0;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    margin-top: 32px;
+  }
+  .filter-btn {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border: 1px solid var(--rule);
+    background: white;
+    color: #5a6a5d;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--green);
+    color: #f5f0e8;
+    border-color: var(--green);
+  }
+
+  /* ── HIDDEN CARDS ── */
+  .card[data-score].hidden { display: none; }
+
+  /* ── KNOWLEDGE GRAPH EXPLAINER ── */
+  .kg-box {
+    background: var(--ink);
+    color: #f5f0e8;
+    border-radius: 6px;
+    padding: 36px 40px;
+    margin-top: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .kg-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 80% 20%, rgba(168,216,176,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .kg-box p { color: rgba(245,240,232,0.8); margin-bottom: 12px; }
+  .kg-box p:last-child { margin-bottom: 0; }
+  .kg-box strong { color: #a8d8b0; font-weight: 700; }
+
+  .node-demo {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    margin: 24px 0;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+  }
+  .nd {
+    padding: 8px 16px;
+    border-radius: 3px;
+    white-space: nowrap;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .nd-drug   { background: #2d7a4f; color: #d4ead9; }
+  .nd-target { background: #0b5a62; color: #d6eff1; }
+  .nd-disease{ background: #7a3a00; color: #fdf0de; }
+  .nd-arrow {
+    color: rgba(245,240,232,0.35);
+    padding: 0 10px;
+    font-size: 1rem;
+  }
+  .nd-label {
+    font-size: 0.65rem;
+    color: rgba(245,240,232,0.4);
+    display: block;
+    text-align: center;
+    margin-top: 4px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .nd-wrap { display: flex; flex-direction: column; align-items: center; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 32px 40px;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: #8a9a8d;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .card { animation: fadeUp 0.4s ease both; }
+  .card:nth-child(1) { animation-delay: 0.05s; }
+  .card:nth-child(2) { animation-delay: 0.10s; }
+  .card:nth-child(3) { animation-delay: 0.15s; }
+  .card:nth-child(4) { animation-delay: 0.20s; }
+  .card:nth-child(5) { animation-delay: 0.25s; }
+
+  @media (max-width: 600px) {
+    header { padding: 48px 24px 44px; }
+    main { padding: 0 24px 60px; }
+    .card-key { width: 90px; }
+    .kg-box { padding: 24px; }
+    .node-demo { font-size: 0.72rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="header-inner">
+    <p class="eyebrow">Drug Repurposing &nbsp;/&nbsp; Knowledge Graph &nbsp;/&nbsp; Biology</p>
+    <h1>Finding <em>new cures</em><br>in existing drugs</h1>
+    <p class="header-desc">
+      This tiny EveryCure-style system uses biological data to discover
+      whether a drug approved for one disease might also help treat another —
+      simply by looking at what they have in common inside the human body.
+    </p>
+    <div class="stat-row">
+      <div class="stat">
+        <span class="stat-num">6</span>
+        <span class="stat-label">Drugs tracked</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">7</span>
+        <span class="stat-label">Diseases tracked</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">23</span>
+        <span class="stat-label">Repurposing candidates</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">11</span>
+        <span class="stat-label">Biological targets</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ══ HOW IT WORKS ══ -->
+  <p class="section-label">How it works</p>
+  <h2>Three steps from data to discovery</h2>
+  <p>
+    Every drug in our database has a list of <strong>biological targets</strong> — proteins
+    and pathways in the body that it affects. Every disease also has a list of
+    biological targets that are linked to it. When a drug and a disease share a target,
+    that overlap is a repurposing signal worth investigating.
+  </p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Map the drugs</h3>
+      <p>Each drug is stored with its known disease uses and its list of biological targets it is known to affect.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>Map the diseases</h3>
+      <p>Each disease is stored with its linked biological targets — the proteins and pathways science has connected to it.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Find the overlap</h3>
+      <p>The system compares every drug-disease pair. Shared targets are counted. More shared targets means a stronger signal.</p>
+    </div>
+  </div>
+
+  <!-- ══ KNOWLEDGE GRAPH EXPLAINER ══ -->
+  <div class="kg-box">
+    <p>
+      <strong>This is a tiny knowledge graph.</strong> A knowledge graph is a network of connected facts.
+      In this system, three types of nodes are connected by two types of relationships:
+    </p>
+    <div class="node-demo">
+      <div class="nd-wrap">
+        <span class="nd nd-drug">Metformin</span>
+        <span class="nd-label">Drug</span>
+      </div>
+      <span class="nd-arrow">— affects —&gt;</span>
+      <div class="nd-wrap">
+        <span class="nd nd-target">mTOR</span>
+        <span class="nd-label">Target</span>
+      </div>
+      <span class="nd-arrow">— linked to —&gt;</span>
+      <div class="nd-wrap">
+        <span class="nd nd-disease">Alzheimer's</span>
+        <span class="nd-label">Disease</span>
+      </div>
+    </div>
+    <p>
+      When a <strong>drug</strong> and a <strong>disease</strong> are both connected to the same
+      <strong>biological target</strong>, there is a path between them in the graph.
+      That path is the repurposing hypothesis. The score is simply how many such paths exist.
+    </p>
+  </div>
+
+  <!-- ══ EXAMPLE OUTPUT ══ -->
+  <p class="section-label">Example output</p>
+  <h2>Repurposing candidates, ranked by score</h2>
+  <p>
+    The results below come directly from running the Python system. Cards are sorted highest score first —
+    a score of 3 means three separate biological targets link the drug to the new disease.
+    Use the filters to focus on a particular confidence level.
+  </p>
+
+  <!-- Filter buttons -->
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterCards('all', this)">All results</button>
+    <button class="filter-btn" onclick="filterCards('3', this)">Score 3 &nbsp;(strongest)</button>
+    <button class="filter-btn" onclick="filterCards('2', this)">Score 2</button>
+    <button class="filter-btn" onclick="filterCards('1', this)">Score 1</button>
+  </div>
+
+  <div class="results-grid" id="results">
+
+    <!-- Score 3 -->
+    <div class="card" data-score="3">
+      <div class="card-header">
+        <span class="drug-name">Dexamethasone</span>
+        <span class="score-badge score-3">Score 3 &nbsp;&#9679;&#9679;&#9679;</span>
+      </div>
+      <div class="card-body">
+        <div class="card-row">
+          <span class="card-key">Currently treats</span>
+          <span class="card-val">Severe Asthma</span>
+        </div>
+        <div class="card-row">
+          <span class="card-key">May also treat</span>
+          <span class="card-val"><strong>Long COVID</strong></span>
+        </div>
+        <div class="card-row">
+          <span class="card-key">Shared targets</span>
+          <span class="card-val">
+            <span class="target-pill">IL-6</span>
+            <span class="target-pill">NF-kB</span>
+            <span class="target-pill">TNF-alpha</span>
+          </span>
+        </div>
+        <div class="explanation-row">
+          Dexamethasone may help treat Long COVID because both are connected to IL-6, NF-kB and TNF-alpha.
+        </div>
+      </div>
+    </div>
+
+    <!-- Score 2 cards -->
+    <div class="card" data-score="2">
+      <div class="card-header">
+        <span class="drug-name">Metformin</span>
+        <span class="score-badge score-2">Score 2 &nbsp;&#9679;&#9679;</span>
+      </div>
+      <div class="card-body">
+        <div class="card-row">
+          <span class="card-key">Currently treats</span>
+          <span class="card-val">Type 2 Diabetes</span>
+        </div>
+        <div class="card-row">
+          <span class="card-key">May also treat</span>
+          <span class="card-val"><strong>Aging</strong></span>
+        </div>
+        <div class="card-row">
+          <span class="card-key">Shared targets</span>
+          <span class="card-val">
+            <span class="target-pill">AMPK</span>
+            <span class="target-pill">mTOR</span>
+          </span>
+        </div>
+        <div class="explanation-row">
+          Metformin may help treat Aging because both are connected to AMPK and mTOR.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-score="2">
+      <div class="card-header">
+        <span class="drug-name">Aspirin</span>
+        <span class="score-badge score-2">Score 2 &nbsp;&#9679;&#9679;</span>
+      </div>
+      <div class="card-body">
+        <div class="card-row">
+          <span class="card-key">Currently treats</span>
+          <span class="card-val">Heart Disease, Pain</span>
+        </div>
+        <div class="card-row">
+          <span class="card-key">May also treat</span>
+          <span class="card-val"><strong>Rheumatoid Arthritis</strong></span>
+        </div>
+        <div class="card-row">
+          <span class="card-key">Shared targets</span>
+          <span class="card-val">
+            <span class="target-pill">COX-2</span>
+            <span class="target-pill">NF-kB</span>
+          </span>
+        </div>
+        <div class="explanation-row">
+          Aspirin may help treat Rheumatoid Arthritis because both are connected to COX-2 and NF-kB.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-score="2">
+      <div class="card-header">
+        <span class="drug-name">Aspirin</span>
+        <span class="score-badge score-2">Score 2 &nbsp;&#9679;&#9679;</span>
+      </div>
+      <div class="card-body">
+        <div class="card-row">
+          <span class="card-key">Currently treats</span>
+          <span class="card-val">Heart Disease, Pain</span>
+        </div>
+        <div class="card-row">
+          <span class="card-key">May also treat</span>
+          <span class="card-val"><strong>Inflammatory Bowel Disease</strong></span>
+        </div>
+        <div class="card-row">
+          <span class="card-key">Shared targets</span>
+          <span class="card-val">
+            <span class="target-pill">COX-2</span>
+            <span class="target-pill">NF-kB</span>
+          </span>
+        </div>
+        <div class="explanation-row">
+          Aspirin may help treat Inflammatory Bowel Disease because both are connected to COX-2 and NF-kB.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-score="2">
+      <div class="card-header">
+        <span class="drug-name">Thalidomide</span>
+        <span class="score-badge score-2">Score 2 &nbsp;&#9679;&#9679;</span>
+      </div>
+      <div class="card-body">
+        <div class="card-row">
+          <span class="card-key">Currently treats</span>
+          <span class="card-val">Multiple Myeloma</span>
+        </div>
+        <div class="card-row">
+          <span class="card-key">May also treat</span>
+          <span class="card-val"><strong>Alzheimer's Disease</strong></span>
+        </div>
+        <div class="card-row">
+          <span class="card-key">Shared targets</span>
+          <span class="card-val">
+            <span class="target-pill">NF-kB</span>
+            <span class="target-pill">TNF-alpha</span>
+          </span>
+        </div>
+        <div class="explanation-row">
+          Thalidomide may help treat Alzheimer's Disease because both are connected to NF-kB and TNF-alpha.
+        </div>
+      </div>
+    </div>
+
+    <!-- Score 1 cards (showing a selection) -->
+    <div class="card" data-score="1">
+      <div class="card-header">
+        <span class="drug-name">Metformin</span>
+        <span class="score-badge score-1">Score 1 &nbsp;&#9679;</span>
+      </div>
+      <div class="card-body">
+        <div class="card-row">
+          <span class="card-key">Currently treats</span>
+          <span class="card-val">Type 2 Diabetes</span>
+        </div>
+        <div class="card-row">
+          <span class="card-key">May also treat</span>
+          <span class="card-val"><strong>Cancer (general)</strong></span>
+        </div>
+        <div class="card-row">
+          <span class="card-key">Shared targets</span>
+          <span class="card-val">
+            <span class="target-pill">mTOR</span>
+          </span>
+        </div>
+        <div class="explanation-row">
+          Metformin may help treat Cancer (general) because both are connected to mTOR.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-score="1">
+      <div class="card-header">
+        <span class="drug-name">Rapamycin</span>
+        <span class="score-badge score-1">Score 1 &nbsp;&#9679;</span>
+      </div>
+      <div class="card-body">
+        <div class="card-row">
+          <span class="card-key">Currently treats</span>
+          <span class="card-val">Organ Transplant Rejection</span>
+        </div>
+        <div class="card-row">
+          <span class="card-key">May also treat</span>
+          <span class="card-val"><strong>Aging</strong></span>
+        </div>
+        <div class="card-row">
+          <span class="card-key">Shared targets</span>
+          <span class="card-val">
+            <span class="target-pill">mTOR</span>
+          </span>
+        </div>
+        <div class="explanation-row">
+          Rapamycin may help treat Aging because both are connected to mTOR.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-score="1">
+      <div class="card-header">
+        <span class="drug-name">Imatinib</span>
+        <span class="score-badge score-1">Score 1 &nbsp;&#9679;</span>
+      </div>
+      <div class="card-body">
+        <div class="card-row">
+          <span class="card-key">Currently treats</span>
+          <span class="card-val">Chronic Myeloid Leukemia</span>
+        </div>
+        <div class="card-row">
+          <span class="card-key">May also treat</span>
+          <span class="card-val"><strong>Cancer (general)</strong></span>
+        </div>
+        <div class="card-row">
+          <span class="card-key">Shared targets</span>
+          <span class="card-val">
+            <span class="target-pill">PDGFR</span>
+          </span>
+        </div>
+        <div class="explanation-row">
+          Imatinib may help treat Cancer (general) because both are connected to PDGFR.
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /results-grid -->
+
+  <!-- ══ DISCLAIMER ══ -->
+  <p class="section-label" style="margin-top:56px">Important note</p>
+  <h2>These are hypotheses, not prescriptions</h2>
+  <p>
+    A shared biological target is a starting point for research, not a clinical recommendation.
+    Real drug repurposing requires laboratory testing, clinical trials, and regulatory review
+    before any drug can be approved for a new use. This system demonstrates the <em>logic</em>
+    that powers tools like EveryCure — the actual process is far more complex.
+  </p>
+  <p>
+    The real EveryCure project works with millions of data points from scientific literature,
+    clinical records, and genomic databases. This version uses six drugs and seven diseases
+    to make the concept clear and learnable.
+  </p>
+
+</main>
+
+<footer>
+  Built with Python &nbsp;&middot;&nbsp; EveryCure-style knowledge graph &nbsp;&middot;&nbsp; For educational purposes only
+</footer>
+
+<script>
+  function filterCards(score, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.card[data-score]').forEach(card => {
+      if (score === 'all' || card.dataset.score === score) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  }
+</script>
+</body>
+</html>
